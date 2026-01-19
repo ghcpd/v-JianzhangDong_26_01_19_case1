@@ -1,0 +1,401 @@
+/**
+ * =============================================================================
+ * EXPENSE LIST STYLES
+ * =============================================================================
+ * 
+ * Styling for the expense list/table component.
+ * 
+ * Design System:
+ * - Table: Clean borders, alternating row colors
+ * - Row hover: Subtle highlight
+ * - Category badges: Colored pills
+ * - Action buttons: Icon buttons with hover states
+ * - Responsive: Card view on mobile
+ */
+
+.expense-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============================================================================
+ * FILTERS SECTION
+ * ============================================================================ */
+
+.filters-section {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filters-title {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6B7280;
+  margin-bottom: 6px;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #1F2937;
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.filter-input:hover {
+  border-color: #D1D5DB;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: #4A90A4;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(74, 144, 164, 0.1);
+}
+
+.filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M2.5 4.5L6 8L9.5 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+/* Search Input with Icon */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 36px;
+}
+
+/* Clear Filters Button */
+.clear-filters-btn {
+  margin-top: 16px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  color: #4A90A4;
+  background: transparent;
+  border: 1px solid #4A90A4;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-filters-btn:hover {
+  background-color: #4A90A4;
+  color: white;
+}
+
+/* ============================================================================
+ * RESULTS INFO
+ * ============================================================================ */
+
+.results-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.results-count {
+  font-size: 14px;
+  color: #6B7280;
+}
+
+/* ============================================================================
+ * TABLE STYLES
+ * ============================================================================ */
+
+.table-wrapper {
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.expense-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6B7280;
+  background-color: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.expense-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.expense-table th.sortable:hover {
+  color: #4A90A4;
+}
+
+.expense-table td {
+  padding: 14px 16px;
+  color: #374151;
+  border-bottom: 1px solid #F3F4F6;
+  vertical-align: middle;
+}
+
+.expense-table tbody tr:hover {
+  background-color: #F9FAFB;
+}
+
+.expense-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Column Specific Styles */
+.date-cell {
+  white-space: nowrap;
+  color: #6B7280;
+}
+
+.amount-col {
+  text-align: right;
+}
+
+.amount-cell {
+  text-align: right;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', 'Monaco', monospace;
+  color: #1F2937;
+}
+
+.payment-cell {
+  color: #6B7280;
+  font-size: 13px;
+}
+
+.notes-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.no-notes {
+  color: #D1D5DB;
+}
+
+.actions-col {
+  width: 100px;
+  text-align: center;
+}
+
+.actions-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Category Badge */
+.category-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* Action Buttons */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6B7280;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: #F3F4F6;
+}
+
+.edit-btn:hover {
+  color: #4A90A4;
+  background-color: #EFF6F8;
+}
+
+.delete-btn:hover {
+  color: #EF4444;
+  background-color: #FEE2E2;
+}
+
+/* ============================================================================
+ * EMPTY STATE
+ * ============================================================================ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.empty-icon {
+  color: #D1D5DB;
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.empty-message {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: #6B7280;
+  max-width: 300px;
+}
+
+/* ============================================================================
+ * RESPONSIVE STYLES
+ * ============================================================================ */
+
+@media (max-width: 768px) {
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  /* Hide some columns on tablet */
+  .expense-table th:nth-child(3),
+  .expense-table td:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters-section {
+    padding: 16px;
+  }
+  
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Transform table to cards on mobile */
+  .table-wrapper {
+    background: transparent;
+    box-shadow: none;
+  }
+  
+  .expense-table,
+  .expense-table thead,
+  .expense-table tbody,
+  .expense-table tr,
+  .expense-table td {
+    display: block;
+  }
+  
+  .expense-table thead {
+    display: none;
+  }
+  
+  .expense-table tbody tr {
+    background: #FFFFFF;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  
+  .expense-table td {
+    padding: 6px 0;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .expense-table td::before {
+    content: attr(data-label);
+    font-weight: 500;
+    color: #6B7280;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  
+  .amount-cell {
+    font-size: 18px;
+  }
+  
+  .notes-cell {
+    max-width: none;
+    white-space: normal;
+  }
+  
+  .actions-cell {
+    justify-content: flex-end;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid #F3F4F6;
+  }
+}

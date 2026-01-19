@@ -1,0 +1,288 @@
+You are a senior frontend engineer. Generate a complete, production-ready Personal Expense Tracker & Budget Dashboard application according to the specifications below. All requirements must be fully implemented in a single execution without requiring follow-up interactions.
+
+## Role & Objective
+Create a fully functional web application that enables users to record daily expenses, categorize spending, set monthly budgets, and view visual insights for personal finance management.
+
+## Real-world Use Case
+Personal Expense Tracker & Budget Dashboard — A user can record daily expenses, categorize spending, set monthly budgets, and view visual insights to better understand and control personal finances.
+
+## Functional Requirements
+Implement all 5 features completely:
+
+### (1) Add an Expense
+- Provide a form allowing users to add a new expense with:
+  - Amount (numeric input, required)
+  - Category (dropdown: Food, Transport, Entertainment, Shopping, Bills, Healthcare, Education, Other)
+  - Date (date picker, default to today)
+  - Payment method (dropdown: Cash, Credit Card, Debit Card, Digital Wallet)
+  - Optional notes (text area)
+- Form validation for required fields
+- Success feedback after adding
+
+### (2) Edit Expense Records
+- Each expense entry must have an edit action button
+- Clicking edit opens the same form pre-populated with existing data
+- Users can modify amount, category, date, payment method, or notes
+- Save button updates the expense record
+- Cancel button discards changes
+
+### (3) Delete an Expense
+- Each expense entry must have a delete action button
+- Clicking delete triggers a confirmation dialog with:
+  - Warning message (e.g., "Are you sure you want to delete this expense?")
+  - Confirm button (proceeds with deletion)
+  - Cancel button (closes dialog without action)
+- Deletion removes the expense from the list and recalculates all totals
+
+### (4) Expense List & Filters
+- Display all expenses in a table or list view with columns:
+  - Date, Amount, Category, Payment Method, Notes, Actions (Edit/Delete)
+- Implement the following filters and controls:
+  - **Sort**: By date (ascending/descending), amount (high to low / low to high)
+  - **Category filter**: Dropdown to filter by specific category or show all
+  - **Payment method filter**: Dropdown to filter by payment method or show all
+  - **Date range selector**: Start date and end date inputs to filter expenses within a range
+  - **Keyword search**: Text input to search by notes or description
+- Filters must work cumulatively (e.g., filter by category AND date range simultaneously)
+- Show count of filtered results (e.g., "Showing 15 of 42 expenses")
+
+### (5) Spending Summary Dashboard
+- Display key metrics:
+  - **Total spending** (sum of all expense amounts)
+  - **Monthly budget** (user-configurable value, default $2000)
+  - **Budget remaining** (budget minus total spending)
+  - **Budget usage percentage** (visual progress bar)
+- **Category breakdown**:
+  - Pie chart showing percentage distribution across categories
+  - Legend with category names and amounts
+- **Spending trend**:
+  - Line chart or bar chart showing spending over time (e.g., last 30 days)
+  - X-axis: dates, Y-axis: daily or weekly total amounts
+- **Category spending bars**:
+  - Horizontal bar chart or progress bars showing spending per category
+  - Display amount and percentage for each category
+
+## Technical Requirements
+
+### Technology Stack
+- **Framework**: React.js with TypeScript
+- **State Management**: React Context API or local state management
+- **Data Persistence**: localStorage (or sessionStorage) to persist expenses across sessions
+- **Charts**: Use a charting library (e.g., Recharts, Chart.js, or custom SVG)
+- **Styling**: CSS Modules or plain CSS (no external UI frameworks required)
+
+### Page Style & Design Specifications
+- **Overall aesthetic**: Clean, modern dashboard-style interface
+- **Color scheme**:
+  - Background: Light gray (#F3F4F6 or similar)
+  - Cards/panels: White (#FFFFFF) with soft shadows
+  - Primary accent: Teal or blue-green (#4A90A4 or similar) for buttons, highlights, and chart accents
+  - Text: Dark gray (#1F2937) for primary text, lighter gray (#6B7280) for secondary text
+  - Danger color: Soft red (#EF4444) for delete actions
+  - Success color: Soft green (#10B981) for confirmations
+- **Typography**:
+  - Font family: Inter, Roboto, or system font stack
+  - Font sizes: 14px body text, 18-24px headings, 32px dashboard metrics
+  - Font weights: 400 (regular), 500 (medium), 600 (semi-bold)
+- **Spacing**:
+  - Consistent padding: 16px for cards, 12px for form fields
+  - Margins: 24px between major sections, 16px between components
+  - Grid gap: 20px for dashboard card layout
+- **Layout**:
+  - Responsive grid layout (CSS Grid or Flexbox)
+  - Dashboard: 2-column layout on desktop, single column on mobile
+  - Expense list: Full-width table with horizontal scroll on small screens
+  - Forms: Centered modal or sidebar, max-width 500px
+- **Visual hierarchy**:
+  - Clear card-based sections with elevation (box-shadow: 0 2px 8px rgba(0,0,0,0.1))
+  - Border radius: 12px for cards, 8px for buttons and inputs
+  - Button styles: Primary (filled), secondary (outlined), danger (filled red)
+- **Responsiveness**:
+  - Desktop (>1024px): Multi-column dashboard
+  - Tablet (768-1024px): Adjusted grid, smaller charts
+  - Mobile (<768px): Single column, stacked layout, collapsible filters
+- **Accessibility**:
+  - Semantic HTML elements (button, input, label, etc.)
+  - Proper contrast ratios for text
+  - Keyboard navigation support
+
+### Code Quality
+- **Clean code**: Use intuitive variable and function names
+- **Comments**: Include comments explaining:
+  - Component purpose and responsibilities
+  - Complex logic or algorithms
+  - CSS design tokens (colors, spacing, font sizes) at the top of style files
+  - Form validation rules
+- **Project structure**: Organize code into clear folders:
+  ```
+  src/
+    components/
+      ExpenseForm.tsx
+      ExpenseList.tsx
+      Dashboard.tsx
+      ConfirmDialog.tsx
+      Modal.tsx
+    context/
+      ExpenseContext.tsx
+    types/
+      index.ts
+    App.tsx
+    index.tsx
+  ```
+- **TypeScript types**: Define interfaces for Expense, Category, PaymentMethod, etc.
+- **Error handling**: Handle edge cases (empty lists, invalid inputs, localStorage errors)
+
+## Startup Script Requirements
+
+### Windows Batch File (start.bat)
+Create a `start.bat` file in the project root that:
+1. Checks if Node.js is installed (display error if missing)
+2. Checks if `node_modules` exists; if not, runs `npm install`
+3. Sets the PORT environment variable to **3001**
+4. Runs `npm start` to start the development server
+5. Automatically opens the default browser to `http://localhost:3001`
+6. Displays clear status messages throughout the process
+
+**Implementation requirements**:
+- Use `set PORT=3001` or equivalent to configure the port
+- Use `start http://localhost:3001` to open the browser
+- Include error handling for missing Node.js
+- Keep the terminal window open to show server logs
+- Ensure one-click execution without manual configuration
+
+## Documentation Requirements
+
+### README.md
+Generate a comprehensive `README.md` file containing:
+
+1. **Project Overview**:
+   - Brief description of the application
+   - Real-world use case explanation
+   - Screenshot placeholder or ASCII diagram of the UI layout
+
+2. **Features**:
+   - List all 5 features with bullet points
+   - Briefly explain how each feature is implemented (e.g., "Edit uses React state pre-population")
+
+3. **Technology Stack**:
+   - React.js version
+   - TypeScript
+   - Charting library used
+   - localStorage for persistence
+
+4. **Project Structure**:
+   - Directory tree showing organization of files
+   - Explanation of key directories (components, context, types)
+
+5. **Installation & Setup**:
+   - Prerequisites: Node.js (specify version, e.g., >= 16.x)
+   - Manual installation steps: `npm install`
+   - Dependencies overview (React, TypeScript, charting library)
+
+6. **Running the Application**:
+   - **Option 1**: Double-click `start.bat` (Windows)
+   - **Option 2**: Manual command `npm start`
+   - Default port: **3001**
+   - Expected browser URL: `http://localhost:3001`
+
+7. **Usage Guide**:
+   - How to add an expense
+   - How to filter and search
+   - How to view the dashboard
+   - How to set a budget
+
+8. **Design Notes**:
+   - Color palette explanation
+   - Font choices
+   - Responsive breakpoints
+
+9. **Future Enhancements** (optional):
+   - Suggestions for additional features (e.g., export to CSV, multi-currency support)
+
+**Formatting requirements**:
+- Use Markdown headers (##, ###)
+- Include code blocks for commands
+- Use bullet points and numbered lists
+- Keep language clear and beginner-friendly
+
+## Output Specification
+
+### File Deliverables
+Generate all files necessary for a working React TypeScript application:
+
+1. **Configuration Files**:
+   - `package.json` (with react, typescript, react-scripts, charting library dependencies)
+   - `tsconfig.json` (standard React TypeScript configuration)
+
+2. **HTML**:
+   - `public/index.html` (root HTML file with app mount point)
+
+3. **TypeScript/React Files**:
+   - `src/index.tsx` (entry point, renders App)
+   - `src/App.tsx` (main component with routing/navigation if applicable)
+   - `src/components/ExpenseForm.tsx` (add/edit form)
+   - `src/components/ExpenseList.tsx` (list with filters)
+   - `src/components/Dashboard.tsx` (charts and summary)
+   - `src/components/ConfirmDialog.tsx` (delete confirmation modal)
+   - `src/components/Modal.tsx` (reusable modal wrapper, if needed)
+   - `src/context/ExpenseContext.tsx` (state management)
+   - `src/types/index.ts` (TypeScript interfaces)
+
+4. **CSS Files**:
+   - `src/App.css` (global styles and layout)
+   - Component-specific CSS files (e.g., `ExpenseForm.css`, `Dashboard.css`)
+   - Include design token comments at the top of each CSS file
+
+5. **Startup Script**:
+   - `start.bat` (Windows batch file, configured for port 3001)
+
+6. **Documentation**:
+   - `README.md` (comprehensive guide as specified above)
+
+### Functional Completeness
+- All 5 features must be fully implemented and working
+- The application must run successfully on first execution (after `npm install`)
+- No placeholder components or TODO comments — everything must be complete
+- All filters and interactions must be functional
+- Charts must render with real data
+
+### Validation & Testing
+- Ensure the application builds without TypeScript errors
+- Verify the development server starts on port 3001
+- Confirm all interactive elements (buttons, forms, filters) work correctly
+- Test responsive layout at different screen sizes (document breakpoints in comments)
+
+## Constraints & Preferences
+
+- **No external UI frameworks**: Do not use Material-UI, Ant Design, Bootstrap, etc. (custom CSS only)
+- **No backend**: All data stored in localStorage; no API calls or server-side logic
+- **Browser compatibility**: Support modern browsers (Chrome, Firefox, Safari, Edge latest versions)
+- **Performance**: Keep bundle size reasonable; avoid heavy dependencies
+- **Security**: Sanitize user inputs to prevent XSS (use React's built-in protection)
+- **Deployment-ready**: Code should be production-ready (no console.logs, no debug code)
+
+## Quality Gates
+
+Before considering the task complete, verify:
+1. All 5 features are implemented and functional
+2. The application starts on port 3001 when `start.bat` is executed
+3. Browser opens automatically to `http://localhost:3001`
+4. Dashboard displays charts with accurate data
+5. All filters work cumulatively
+6. Edit and delete operations update the UI correctly
+7. localStorage persists data across page refreshes
+8. Responsive design works on mobile, tablet, and desktop
+9. README.md contains all required sections
+10. Code includes comments explaining design choices (colors, spacing, fonts)
+11. No TypeScript errors or console warnings
+12. The project structure matches the specified organization
+
+## Critical Instructions
+- **Single execution**: Implement everything in one complete delivery. Do not leave placeholders or request follow-up iterations.
+- **Port configuration**: The application MUST start on port 3001 (configured in start.bat and enforced via PORT environment variable).
+- **Complete implementation**: Every feature, filter, chart, and interaction must be fully functional.
+- **Self-contained**: The project must run with only Node.js installed; no additional global dependencies or manual configuration steps.
+- **Documentation**: README.md must be comprehensive enough for any developer to understand and run the project without external help.
+- **Aesthetic quality**: Pay attention to visual polish — proper alignment, consistent spacing, harmonious colors, and professional appearance.
+
+Begin implementation immediately with all specified requirements.
