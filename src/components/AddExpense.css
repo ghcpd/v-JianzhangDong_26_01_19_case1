@@ -1,0 +1,190 @@
+/**
+ * AddExpense Component Styles
+ * 
+ * Design System:
+ * - Form Background: White card on light background
+ * - Input Fields: Light gray border, blue focus state
+ * - Buttons: Blue primary, gray secondary
+ * - Spacing: 16px between fields
+ * - Typography: 14px body, 16px labels
+ */
+
+.add-expense-container {
+  padding: 24px;
+  background: #F5F7FA;
+}
+
+.add-expense-card {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2C3E50;
+  margin: 0 0 24px 0;
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #ECF0F1;
+}
+
+.expense-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #34495E;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.form-label.required::after {
+  content: '*';
+  color: #E74C3C;
+  font-weight: bold;
+}
+
+/* Input Styles */
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 2px solid #E0E6ED;
+  border-radius: 8px;
+  background: #F8FAFB;
+  color: #2C3E50;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #4A90E2;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #95A5A6;
+}
+
+/* Textarea specific */
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.char-count {
+  font-size: 12px;
+  color: #95A5A6;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Form Actions */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #ECF0F1;
+}
+
+/* Button Styles */
+.btn {
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #ECF0F1;
+  color: #34495E;
+}
+
+.btn-secondary:hover {
+  background: #D5DBDB;
+}
+
+/* Number input - Remove spinner in some browsers */
+.form-input[type="number"]::-webkit-inner-spin-button,
+.form-input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Date input styling */
+.form-input[type="date"] {
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .add-expense-container {
+    padding: 16px;
+  }
+
+  .add-expense-card {
+    padding: 24px 20px;
+  }
+
+  .expense-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
