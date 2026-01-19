@@ -1,0 +1,88 @@
+/**
+ * =============================================================================
+ * CONFIRM DIALOG STYLES
+ * =============================================================================
+ * 
+ * Styling for the confirmation dialog component.
+ * 
+ * Design System:
+ * - Icon size: 48px container
+ * - Icon colors: Red for destructive, Blue for info
+ * - Button spacing: 12px gap
+ * - Message: Centered, muted color
+ */
+
+.confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* Icon Container */
+.confirm-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.confirm-icon.destructive {
+  background-color: #FEE2E2; /* Red-100 */
+  color: #EF4444; /* Red-500 */
+}
+
+.confirm-icon.info {
+  background-color: #DBEAFE; /* Blue-100 */
+  color: #3B82F6; /* Blue-500 */
+}
+
+/* Message Text */
+.confirm-message {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6B7280; /* Gray-500 */
+  max-width: 320px;
+}
+
+/* Action Buttons */
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+.confirm-actions .btn {
+  min-width: 100px;
+}
+
+/* Danger Button Style */
+.btn-danger {
+  background-color: #EF4444; /* Red-500 */
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #DC2626; /* Red-600 */
+}
+
+.btn-danger:active {
+  background-color: #B91C1C; /* Red-700 */
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .confirm-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .confirm-actions .btn {
+    width: 100%;
+  }
+}

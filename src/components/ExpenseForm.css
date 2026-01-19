@@ -1,0 +1,251 @@
+/**
+ * =============================================================================
+ * EXPENSE FORM STYLES
+ * =============================================================================
+ * 
+ * Styling for the expense form component.
+ * 
+ * Design System:
+ * - Border radius: 8px (inputs), 12px (buttons)
+ * - Spacing: 16px between form groups
+ * - Colors: 
+ *   - Input border: #D1D5DB (gray-300)
+ *   - Focus: #4A90A4 (primary teal)
+ *   - Error: #EF4444 (red-500)
+ * - Typography:
+ *   - Labels: 14px, 500 weight
+ *   - Inputs: 15px, 400 weight
+ */
+
+/* Form Container */
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Consistent spacing between form groups */
+}
+
+/* Form Group - Label + Input Container */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Labels */
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151; /* Gray-700 for good contrast */
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required {
+  color: #EF4444; /* Red for required indicator */
+  font-weight: 400;
+}
+
+.optional {
+  color: #9CA3AF; /* Gray-400 for optional indicator */
+  font-weight: 400;
+  font-size: 12px;
+}
+
+/* Base Input Styles */
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #1F2937; /* Gray-800 */
+  background-color: #FFFFFF;
+  border: 1px solid #D1D5DB; /* Gray-300 */
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-input:hover {
+  border-color: #9CA3AF; /* Gray-400 on hover */
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #4A90A4; /* Primary teal */
+  box-shadow: 0 0 0 3px rgba(74, 144, 164, 0.15); /* Soft focus ring */
+}
+
+.form-input::placeholder {
+  color: #9CA3AF; /* Gray-400 */
+}
+
+.form-input.error {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Amount Input with Currency Symbol */
+.amount-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.currency-symbol {
+  position: absolute;
+  left: 12px;
+  color: #6B7280; /* Gray-500 */
+  font-size: 15px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.amount-input {
+  padding-left: 28px; /* Make room for currency symbol */
+}
+
+/* Hide number input spinners for cleaner look */
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.amount-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Select Dropdown */
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M2.5 4.5L6 8L9.5 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Textarea */
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+/* Category Selection Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.category-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  color: #4B5563; /* Gray-600 */
+  background-color: #F9FAFB; /* Gray-50 */
+  border: 1px solid #E5E7EB; /* Gray-200 */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-button:hover {
+  background-color: #F3F4F6; /* Gray-100 */
+  border-color: #D1D5DB;
+}
+
+.category-button.selected {
+  background-color: var(--category-color);
+  border-color: var(--category-color);
+  color: white;
+}
+
+.category-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--category-color);
+  flex-shrink: 0;
+}
+
+.category-button.selected .category-indicator {
+  background-color: white;
+}
+
+/* Error Message */
+.error-message {
+  font-size: 12px;
+  color: #EF4444;
+  margin-top: 4px;
+}
+
+/* Form Action Buttons */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Button Base Styles */
+.btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #4A90A4;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #3D7A8C;
+}
+
+.btn-primary:active {
+  background-color: #326573;
+}
+
+.btn-secondary {
+  background-color: #F3F4F6;
+  color: #4B5563;
+  border: 1px solid #D1D5DB;
+}
+
+.btn-secondary:hover {
+  background-color: #E5E7EB;
+}
+
+.btn-secondary:active {
+  background-color: #D1D5DB;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+}
